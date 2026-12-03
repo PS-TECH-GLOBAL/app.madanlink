@@ -1,0 +1,38 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    ports:
+      - "${APP_PORT:-8080}:80"
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: ${APP_URL:-}
+      APP_TIMEZONE: ${APP_TIMEZONE:-Asia/Kolkata}
+      APP_HASH_KEY: ${APP_HASH_KEY:-change-this-secret-key}
+      DB_HOST: ${DB_HOST:-mariadb}
+      DB_PORT: ${DB_PORT:-3306}
+      DB_NAME: ${DB_NAME:-app_madanlink}
+      DB_USER: ${DB_USER:-madanlink}
+      DB_PASS: ${DB_PASS:-}
+      DB_TABLE_PREFIX: ${DB_TABLE_PREFIX:-ps_}
+      MLI_MEDIA_PATH: /var/www/html
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-465}
+      SMTP_ENCRYPTION: ${SMTP_ENCRYPTION:-ssl}
+      SMTP_USERNAME: ${SMTP_USERNAME:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      SMTP_FROM_EMAIL: ${SMTP_FROM_EMAIL:-}
+      SMTP_FROM_NAME: ${SMTP_FROM_NAME:-MLI Soft}
+      SMTP_TIMEOUT: ${SMTP_TIMEOUT:-15}
+    volumes:
+      - product_images:/var/www/html/assets/img/product-img
+      - category_images:/var/www/html/assets/img/category-img
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+
+volumes:
+  product_images:
+  category_images:

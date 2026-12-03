@@ -2,7 +2,16 @@
 
 PHP/MySQL billing, inventory, and invoicing web application.
 
-## Setup
+## Docker Compose Deployment (External MariaDB)
+
+1. Copy `.env.example` to `.env` and set your database, `APP_URL`, `APP_HASH_KEY`, `APP_PORT`, and SMTP values.
+2. Import your database dump into your running MariaDB instance.
+3. Connect the app container to your MariaDB network or set `DB_HOST` (for example `host.docker.internal` or the MariaDB container hostname) and start:
+   ```bash
+   docker compose up -d --build
+   ```
+
+## Local / Shared Hosting Setup
 
 1. Copy `inc/config.local.example.php` to `inc/config.local.php`.
 2. Update `inc/config.local.php` with your database, `APP_URL`, `APP_HASH_KEY`, and SMTP credentials (or provide them via environment variables).
