@@ -1,0 +1,6 @@
+cat_id,sku,name,mrp_per_piece,total_piece_per_packet,keywords
+1,RS001,ROCKER SWITCH BLACK 4 PIN,5.00,1000,"rocker, switch, black, 4pin"
+1,RS002,ROCKER SWITCH RED 2 PIN,6.00,2000,"rocker, switch, red, 2pin"
+5,,ROUND ROCKER SWITCH BLUE LIGHT 3 PIN,6.00,1000,"round, rocker, blue, waterproof"
+21,TS001,6x6x15mm 2pin Vertical Black Tactile Switch,15.00,2000,"tactile, vertical, black"
+18,,10 PIN SLIDE SWITCH ON-OFF-ON,3.00,1000,"monitor, slide, switch"

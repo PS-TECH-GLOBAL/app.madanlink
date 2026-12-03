@@ -1,0 +1,27 @@
+# Local configuration & secrets
+inc/config.local.php
+.env
+.env.*
+
+# Database dumps
+*.sql
+
+# Logs
+error_log
+**/error_log
+*.log
+
+# Backups & archives
+*.bak
+*.tmp
+*.zip
+
+# Dependencies
+node_modules/
+vendor/
+
+# OS & Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
