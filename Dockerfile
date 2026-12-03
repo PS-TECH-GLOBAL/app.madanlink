@@ -1,5 +1,8 @@
 FROM php:8.2-apache
 
+LABEL org.opencontainers.image.source="https://github.com/PS-TECH-GLOBAL/app.madanlink"
+LABEL org.opencontainers.image.description="app.madanlink PHP/Apache web application"
+
 RUN docker-php-ext-install mysqli \
     && a2enmod rewrite headers
 
